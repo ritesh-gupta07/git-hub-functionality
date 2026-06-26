@@ -7,15 +7,21 @@ const userSchema = new Schema({
         type:String,
         required: true,
         unique: true,
+        minlength:3
 
     },
     email:{
-         type:String,
-        required: true,
-        unique: true,
+        type: String,
+    required: true,
+    unique: true,
+    lowercase: true,
+    trim: true,
+    match: /^[^\s@]+@[^\s@]+\.[^\s@]+$/
     },
     password:{
-        type:String,
+        type:password,
+        required: true,
+        minlength: 8
     },
     repositories:[
         {default:[],
