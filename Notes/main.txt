@@ -1,7 +1,1 @@
-Step-1=> start with "npm init";
-
-Step-2=> We had install "npm install yargs" for reading the commands from terminal as we need to read the commands for github...
-
-Step-3=> WE had create a folder CONTROLLER, int which we had added 6 files of commands we are going to create for the github...
-
 
