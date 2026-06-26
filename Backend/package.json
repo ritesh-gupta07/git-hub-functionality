@@ -4,8 +4,8 @@
   "description": "This is a project of GitHub Clone",
   "main": "index.js",
   "scripts": {
-    "start": "node index.js"
-  },
+  "start": "node server.js"
+},
   "author": "Ritesh_Gupta",
   "license": "ISC",
   "dependencies": {
