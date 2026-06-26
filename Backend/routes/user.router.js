@@ -1,0 +1,16 @@
+const express = require('express');
+const userController = require('../controllers/userController');
+const mainRouter = require('./main.router');
+
+const userRouter = express.Router();
+
+userRouter.get("/allUsers",userController.getAllUser);
+userRouter.post("/signup",userController.signup);
+userRouter.post("/login",userController.login);
+userRouter.get("/userProfile/:id",userController.getUserProfile);
+userRouter.put("/updateProfile",userController.updateUserProfile);
+userRouter.delete("/deleteProfile/:id",userController.deleteUserProfile);
+
+
+module.exports = userRouter;
+
