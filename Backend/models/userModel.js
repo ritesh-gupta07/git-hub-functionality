@@ -19,7 +19,7 @@ const userSchema = new Schema({
     match: /^[^\s@]+@[^\s@]+\.[^\s@]+$/
     },
     password:{
-        type:password,
+        type:String,
         required: true,
         minlength: 8
     },
