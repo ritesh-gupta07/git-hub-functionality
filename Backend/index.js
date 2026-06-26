@@ -106,8 +106,11 @@ function startServer(){
     .then(()=> console.log("MongoDb is connected"))
     .catch((err)=>console.error("Unable to connect: ", err));
 
-    app.use(cors({origin:"*"}));
-     app.use(mainRouter);
+app.use(cors({
+    origin: process.env.CLIENT_URL || "http://localhost:5173",
+    credentials: true
+}));  
+ app.use(mainRouter);
 
     // app.get("/",(req,res) =>{
     //     res.send("Welcome");
@@ -116,12 +119,13 @@ function startServer(){
     let user = "test";
 
     const httpServer  = http.createServer(app);
-    const io = new Server(httpServer,{
-        cors:{
-            origin: "*",
-            methods: ["GET","POST"],
-        },
-    });
+   const io = new Server(httpServer, {
+    cors: {
+        origin: process.env.CLIENT_URL || "http://localhost:5173",
+        methods: ["GET", "POST"],
+        credentials: true,
+    },
+});
 
     io.on("connection", (socket)=>{
         socket.on("joinRoom",(userId)=>{
